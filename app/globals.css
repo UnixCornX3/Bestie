@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@theme {
+  --color-espresso: #120F0E;
+  --color-mocha: #1B1614;
+  --color-linen: #F5EFE6;
+  --color-ink: #1C1715;
+  --color-gold: #D9A05B;
+  --color-rose: #C47D75;
+  --color-alabaster: #F4EFEA;
+  --color-sand: #9E9389;
+}
+@theme inline {
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+body { background: #120F0E; color: #F4EFEA; font-family: var(--font-sans); }
+html, body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+input, textarea, select { font-size: 16px; }
+.btn, .ghost, .flip { touch-action: manipulation; }
+@layer components {
+  .card { @apply rounded-2xl bg-mocha p-5; border: 1px solid rgba(235,213,179,.12); box-shadow: inset 0 1px 0 rgba(255,240,215,.05), 0 12px 30px -20px #000; }
+  .paper { @apply rounded-2xl bg-linen p-5 text-ink; box-shadow: 0 14px 30px -18px #000; }
+  .title { @apply font-serif text-3xl leading-tight; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-4 py-2 text-sm font-semibold text-ink disabled:opacity-40; }
+  .ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-amber-200/15 px-3 py-1.5 text-sm hover:border-gold disabled:opacity-40; }
+  .field { @apply w-full rounded-xl border border-amber-200/15 bg-espresso px-3 py-2 text-base text-alabaster outline-none focus:border-gold; }
+}
+:focus-visible { outline: 2px solid #D9A05B; outline-offset: 2px; }
+.strike { background: linear-gradient(#C47D75, #C47D75) no-repeat left center / 0% 1px; transition: background-size .5s, color .5s; }
+.strike.on { background-size: 100% 1px; color: #9E9389; }
+.flip { perspective: 1000px; }
+.flip > span { display: grid; transform-style: preserve-3d; transition: transform .5s; }
+.flip.on > span { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; min-height: 14rem; display: grid; place-items: center; }
+.confetti { position: fixed; top: -20px; width: 8px; height: 14px; animation: fall 2.5s linear forwards; pointer-events: none; }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } .strike, .flip > span { transition: none; } }
